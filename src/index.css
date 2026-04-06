@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-navy: 215 25% 6%;
+    --brand-surface: 215 25% 11%;
+    --brand-text: 210 40% 98%;
+    --brand-emerald: 161 72% 39%;
+    --brand-slate: 215 25% 27%;
+    --glass-border: 210 40% 98% / 0.1;
+    --glass-bg: 215 25% 11% / 0.4;
+    --glass-glow: 161 72% 39% / 0.05;
+  }
+
+  .dark {
+    --brand-navy: 215 25% 6%;
+    --brand-surface: 215 25% 11%;
+    --brand-text: 210 40% 98%;
+    --brand-slate: 215 25% 27%;
+    --glass-border: 210 40% 98% / 0.1;
+    --glass-bg: 215 25% 11% / 0.4;
+    --glass-glow: 161 72% 39% / 0.05;
+  }
+
+  .light {
+    --brand-navy: 210 40% 98%;
+    --brand-surface: 0 0% 100%;
+    --brand-text: 215 25% 11%;
+    --brand-slate: 215 15% 85%;
+    --glass-border: 215 25% 11% / 0.1;
+    --glass-bg: 0 0% 100% / 0.8;
+    --glass-glow: 215 25% 11% / 0.02;
+  }
+
+  body {
+    background-color: hsl(var(--brand-navy));
+    color: hsl(var(--brand-text));
+    @apply antialiased transition-colors duration-500;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background-color: hsla(var(--glass-bg));
+    @apply backdrop-blur-xl rounded-2xl shadow-xl transition-all duration-500;
+    border: 1px solid hsla(var(--glass-border));
+  }
+  
+  .btn-primary {
+    @apply bg-brand-emerald hover:bg-brand-emerald-dark text-white font-semibold py-2.5 px-5 rounded-xl transition-all duration-300 active:scale-95 shadow-lg shadow-brand-emerald/20 hover:shadow-brand-emerald/40;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-brand-navy;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-brand-slate/50 rounded-full hover:bg-brand-emerald/50;
+}

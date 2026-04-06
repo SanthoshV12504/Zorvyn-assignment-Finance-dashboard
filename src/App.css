@@ -1,0 +1,22 @@
+/* Zoro Financial Terminal - Component Specific Styles */
+
+.nav-link-active {
+  @apply bg-brand-emerald/10 text-brand-emerald border-r-4 border-brand-emerald;
+}
+
+.data-row-hover {
+  @apply hover:bg-brand-slate/5 transition-colors cursor-pointer;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 5px rgba(16, 185, 129, 0.2);
+  }
+  to {
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.6);
+  }
+}
